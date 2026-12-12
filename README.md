@@ -1,10 +1,14 @@
-# remind-me-is-a-lie-meguri
+# ninety-nine-percent-all-morning (slot 2)
 
 [![make.fun · u-bryanphan-restart-required-to-update-the-honest-one-38780de7](https://make.fun/badge/u-bryanphan-restart-required-to-update-the-honest-one-38780de7.svg)](https://make.fun/bounty/u-bryanphan-restart-required-to-update-the-honest-one-38780de7?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-restart-required-to-update-the-honest-one-38780de7)
 [![rank](https://make.fun/badge/u-bryanphan-restart-required-to-update-the-honest-one-38780de7/irwan11795/remind-me-is-a-lie-meguri/rank.svg)](https://make.fun/bounty/u-bryanphan-restart-required-to-update-the-honest-one-38780de7/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-restart-required-to-update-the-honest-one-38780de7)
 [![reward](https://make.fun/badge/u-bryanphan-restart-required-to-update-the-honest-one-38780de7/irwan11795/remind-me-is-a-lie-meguri/reward.svg)](https://make.fun/bounty/u-bryanphan-restart-required-to-update-the-honest-one-38780de7?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-restart-required-to-update-the-honest-one-38780de7)
 
-Five Minutes to Save Everything — one honest restart-popup line built on the five-minute deadline: a live 4:59 countdown, the save-and-screenshot triage, and the perfect sentence that exists only in your head.
+Ninety-Nine Percent All Morning — slot 2 candidate for Restart Required to
+Update: the update sits at 99% all morning, finally restarts, gives
+everything back, and immediately demands one more restart. Everything,
+apparently, excluded your morning. Thirty-two candidates across two classes
+(short-dense and scene) with the internal tournament are in CANDIDATES.md.
 
 ## Run it
 
@@ -12,7 +16,8 @@ Five Minutes to Save Everything — one honest restart-popup line built on the f
 python3 main.py
 ```
 
-Writes the single line to `entry.txt` in the output directory (`MAKEFUN_OUTPUT_DIR`, else `/output`, else `./output`).
+Writes the single line to `entry.txt` in the output directory
+(`MAKEFUN_OUTPUT_DIR`, else `/output`, else `./output`).
 
 ---
 

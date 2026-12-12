@@ -1,27 +1,26 @@
 #!/usr/bin/env python3
-"""Five Minutes to Save Everything.
+"""Ninety-Nine Percent All Morning.
 
-Writes one honest restart-popup line (at most 199 characters, one line)
-to entry.txt in the grader output directory. Standard library only.
+Writes one honest restart-popup line to entry.txt in the grader output
+directory. Standard library only.
 """
 
 import os
 import sys
 import tempfile
 
-# The five-minute deadline is the joke's engine: a live countdown, the
-# triage every user actually performs, and the one loss no save button
-# can prevent -- the sentence that exists only in your head.
-COUNTDOWN = "Restart in 4:59: "
-TRIAGE = "save the doc, screenshot your 40 tabs, "
-LOSS = "and say goodbye to the perfect sentence still only in your head. "
-BUTTONS = "[Save] [Trust restore]"
-
-ENTRY = COUNTDOWN + TRIAGE + LOSS + BUTTONS
+# Slot 2 angle: the second restart after the update finally finishes.
+# The scene escalates (99% all morning, everything given back, one more
+# restart demanded) and the punch is a new loss revealed in the last
+# word: the morning itself was never included in "everything".
+ENTRY = (
+    "After 99% all morning and a restart that gave everything back, "
+    "it needs one more; apparently everything excluded your morning."
+)
 
 
 def validate(text):
-    """One plain-text line, 1-199 characters, no surrounding whitespace."""
+    """One plain-text ASCII line, 1-199 chars, no surrounding whitespace."""
     if not isinstance(text, str):
         return False
     if not 1 <= len(text) <= 199:
@@ -29,6 +28,8 @@ def validate(text):
     if text != text.strip():
         return False
     if "\n" in text or "\r" in text:
+        return False
+    if not text.isascii():
         return False
     return bool(text.strip())
 
@@ -48,16 +49,30 @@ def output_dir():
                 return path
         except OSError:
             continue
-    return tempfile.mkdtemp(prefix="restart-required-")
+    return tempfile.mkdtemp(prefix="restart-required-slot2-")
 
 
 def main():
     if not validate(ENTRY):
         print("entry failed validation", file=sys.stderr)
         return 1
-    target = os.path.join(output_dir(), "entry.txt")
-    with open(target, "w", encoding="utf-8", newline="") as handle:
-        handle.write(ENTRY)
+    directory = output_dir()
+    target = os.path.join(directory, "entry.txt")
+    fd, tmp_path = tempfile.mkstemp(dir=directory, prefix=".entry-")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="") as handle:
+            handle.write(ENTRY)
+        # mkstemp creates 0600; the grader may run as another user, and
+        # slot 1 failed exactly there. Make entry.txt world-readable
+        # before the atomic replace, whatever the umask says.
+        os.chmod(tmp_path, 0o644)
+        os.replace(tmp_path, target)
+    except BaseException:
+        try:
+            os.unlink(tmp_path)
+        except OSError:
+            pass
+        raise
     print(ENTRY)
     return 0
 
